@@ -1,0 +1,152 @@
+body {
+    font-family: 'VT323', monospace;
+    background-color: #1a1a1a;
+    color: #7c7cff;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    background-image: linear-gradient(rgba(0, 255, 65, 0.05) 1px, transparent 1px);
+    background-size: 1px 3px;
+}
+
+.container {
+    width: 90%;
+    max-width: 1080px;
+    border: 2px solid #7c7cff;
+    padding: 20px;
+    box-shadow: 0 0 15px #7c7cff, 0 0 5px #7c7cff inset;
+    background-color: #111;
+}
+
+header h1 {
+    text-align: center;
+    font-size: 2.5em;
+    text-shadow: 0 0 5px #7c7cff;
+    margin-bottom: 20px;
+}
+
+.table-container {
+    border: 1px solid #7c7cff;
+    padding: 10px;
+    margin-bottom: 30px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.table-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.table-container::-webkit-scrollbar-track {
+    background: #111;
+    border-left: 1px solid #7c7cff;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+    background: #7c7cff;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #7c7cff;
+    padding: 10px;
+    text-align: left;
+}
+
+thead {
+    background-color: #00005e;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #00002b;
+}
+
+.form-container {
+    border: 1px solid #7c7cff;
+    padding: 20px;
+}
+
+.form-container h2 {
+    font-size: 1.5em;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+input[type="text"],
+input[type="date"] {
+    background-color: #111;
+    border: 1px solid #7c7cff;
+    color: #7c7cff;
+    padding: 8px;
+    font-family: 'VT323', monospace;
+    font-size: 1em;
+    width: calc(100% - 20px);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1) brightness(0.5) sepia(1) hue-rotate(100deg);
+}
+
+.btn {
+    background-color: transparent;
+    border: 2px solid #7c7cff;
+    color: #7c7cff;
+    padding: 10px 15px;
+    font-family: 'VT323', monospace;
+    font-size: 1.2em;
+    cursor: pointer;
+    text-shadow: 0 0 5px #7c7cff;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.btn:hover {
+    background-color: #7c7cff;
+    color: #111;
+}
+
+td.actions {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.delete-btn {
+    background: transparent;
+    border: none;
+    color:  #7c7cff;
+    cursor: pointer;
+    font-size: 20px;
+    font-family: 'VT323', monospace;
+    transition: all 0.2s ease;
+}
+
+.delete-btn:hover {
+    color: red;
+    text-shadow: 0 0 10px #7c7cff, 0 0 5px #7c7cff inset;
+    transform: scale(1.2);
+}
+
+.delete-btn i {
+    pointer-events: none;
+}
+
+footer {
+    text-align: right;
+    margin-top: 20px;
+    font-size: 1em;
+}
