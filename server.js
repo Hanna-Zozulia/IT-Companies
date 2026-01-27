@@ -6,7 +6,7 @@ const crypto = require('crypto');
 
 const app = express();
 const PORT = 3000;
-const CSV_PATH = path.join(__dirname, 'Data', 'competitors.csv');
+const CSV_PATH = process.env.CSV_PATH || path.join(__dirname, 'Data', 'competitors.csv');
 
 app.use(cors());
 app.use(express.json());
@@ -92,12 +92,11 @@ app.delete('/api/competitors/:id', (req, res) => {
 
         const lines = data.trim().split('\n');
         const headers = lines[0];
+        const dataLines = lines.slice(1);
 
-        const filteredLines = lines
-            .slice(1)
-            .filter(line => !line.startsWith(id + ','));
+        const filteredLines = dataLines.filter(line => !line.startsWith(id + ','));
 
-        if (filteredLines.length === lines.length - 1) {
+        if (filteredLines.length === dataLines.length) {
             return res.status(404).json({ message: 'Company not found' });
         }
 
@@ -113,6 +112,11 @@ app.delete('/api/competitors/:id', (req, res) => {
     });
 });
 
-app.listen(PORT, () => {
-    console.log(`Server is running on http://localhost:${PORT}`);
-});
+// Start the server only if this file is run directly
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`Server is running on http://localhost:${PORT}`);
+    });
+}
+
+module.exports = { parseCSV, app };
